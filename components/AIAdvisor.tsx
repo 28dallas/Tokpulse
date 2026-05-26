@@ -28,15 +28,15 @@ export function AIAdvisor() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: nextMessages })
     });
-    const data = (await res.json()) as { reply: string };
-    setMessages([...nextMessages, { role: "assistant", content: data.reply }]);
+    const data = (await res.json()) as { reply?: string; error?: string };
+    setMessages([...nextMessages, { role: "assistant", content: data.reply ?? data.error ?? "I could not reach the advisor API." }]);
     setIsLoading(false);
   }
 
   return (
     <div className="flex min-h-[620px] flex-col rounded-lg border border-line bg-surface">
       <div className="border-b border-line p-4">
-        <h2 className="font-display text-2xl font-black">TokBoost AI</h2>
+        <h2 className="font-display text-2xl font-black">Tokpulse AI</h2>
         <p className="text-sm text-muted">Profile-aware creator strategy chat</p>
       </div>
       <div className="flex-1 space-y-4 overflow-y-auto p-4">

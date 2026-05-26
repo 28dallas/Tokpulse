@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { GrowthReport } from "@/lib/types";
 
 export const TOKBOOST_SYSTEM_PROMPT =
-  "You are TokBoost AI, an expert TikTok growth analyst. You analyze creator profiles and provide actionable, data-driven growth advice. Always be specific, encouraging, and strategic. Return structured JSON only.";
+  "You are Tokpulse AI, an expert TikTok growth analyst. You analyze creator profiles and provide actionable, data-driven growth advice. Always be specific, encouraging, and strategic. Return structured JSON only.";
 
 export type CreatorScanInput = {
   handle: string;
@@ -34,7 +34,7 @@ Creator data:
 - Posting frequency: ${input.posts_per_week} videos/week
 - Last 5 video captions: ${input.captions.join(" | ")}
 
-Return a JSON object with exactly the requested TokBoost growth report structure.`;
+Return a JSON object with exactly the requested Tokpulse growth report structure.`;
 }
 
 export async function runClaudeGrowthScan(input: CreatorScanInput): Promise<GrowthReport> {

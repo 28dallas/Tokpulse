@@ -4,17 +4,39 @@ import { useState } from "react";
 import { AtSign, Loader2, Music2 } from "lucide-react";
 import { Button, ButtonLink, Panel } from "@/components/ui";
 
+function normalizeHandle(value: string) {
+  return value.trim().replace(/^@+/, "").replace(/[^\w.]/g, "").slice(0, 24);
+}
+
 export default function OnboardingPage() {
   const [handle, setHandle] = useState("");
   const [scanning, setScanning] = useState(false);
+  const [error, setError] = useState("");
 
   async function startManualScan() {
+    const normalizedHandle = normalizeHandle(handle);
+    if (!normalizedHandle) {
+      setError("Enter a TikTok handle to scan.");
+      return;
+    }
+
+    setError("");
     setScanning(true);
+    const profileResponse = await fetch("/api/tiktok/handle", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ handle: normalizedHandle })
+    });
+    const profileData = await profileResponse.json();
+
     await fetch("/api/ai/scan", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ handle: handle || "@aminacreates" })
+      body: JSON.stringify({ handle: `@${normalizedHandle}` })
     });
+
+    window.localStorage.setItem("tokpulse:lastHandle", `@${normalizedHandle}`);
+    window.localStorage.setItem("tokpulse:lastProfile", JSON.stringify(profileData.profile));
     window.location.href = "/dashboard";
   }
 
@@ -33,12 +55,17 @@ export default function OnboardingPage() {
                 <AtSign className="text-muted" size={18} />
                 <input
                   value={handle}
-                  onChange={(event) => setHandle(event.target.value)}
+                  onChange={(event) => setHandle(normalizeHandle(event.target.value))}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") startManualScan();
+                  }}
                   className="focus-ring min-w-0 flex-1 bg-transparent text-sm"
                   placeholder="aminacreates"
+                  aria-label="TikTok handle"
                 />
               </div>
             </div>
+            {error ? <p className="mt-3 text-sm font-bold text-pink">{error}</p> : null}
             <Button onClick={startManualScan} className="mt-5 w-full bg-mint text-ink hover:bg-white">
               Analyze public handle
             </Button>

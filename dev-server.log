@@ -7,8 +7,24 @@
   - Network:      http://0.0.0.0:3000
 
  ✓ Starting...
- ✓ Ready in 1971ms
+ ✓ Ready in 2.4s
  ○ Compiling / ...
- ✓ Compiled / in 2.6s (509 modules)
- GET / 200 in 2756ms
- GET / 200 in 52ms
+ ✓ Compiled / in 2.7s (509 modules)
+ GET / 200 in 2880ms
+ ✓ Compiled /api/ai/advisor in 179ms (287 modules)
+ ✓ Compiled (370 modules)
+ POST /api/payments/mpesa 200 in 571ms
+ POST /api/payments/mpesa 200 in 589ms
+ POST /api/ai/advisor 200 in 589ms
+ ✓ Compiled /content-planner in 334ms (643 modules)
+ GET /content-planner 200 in 501ms
+ ✓ Compiled /ai-advisor in 108ms (393 modules)
+ ✓ Compiled in 453ms (262 modules)
+ POST /api/competitors/search 200 in 719ms
+ GET /ai-advisor 200 in 768ms
+ GET /competitor-intel 200 in 785ms
+ ✓ Compiled /api/tiktok/handle in 184ms (423 modules)
+ POST /api/tiktok/handle 200 in 220ms
+ GET / 200 in 150ms
+ GET / 200 in 63ms
+ GET / 200 in 34ms

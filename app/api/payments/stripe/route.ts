@@ -3,11 +3,14 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   if (!process.env.STRIPE_SECRET_KEY) {
-    return NextResponse.json({
-      provider: "stripe",
-      status: "mock",
-      checkout_url: "/pricing?stripe=mock"
+    const response = NextResponse.redirect(`${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/dashboard?stripe=mock`);
+    response.cookies.set("tokpulse_plan", "pro", {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 30
     });
+    return response;
   }
 
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);

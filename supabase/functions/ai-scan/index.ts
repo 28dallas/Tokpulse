@@ -2,7 +2,7 @@ import Anthropic from "npm:@anthropic-ai/sdk@0.30.1";
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const system =
-  "You are TokBoost AI, an expert TikTok growth analyst. You analyze creator profiles and provide actionable, data-driven growth advice. Always be specific, encouraging, and strategic. Return structured JSON only.";
+  "You are Tokpulse AI, an expert TikTok growth analyst. You analyze creator profiles and provide actionable, data-driven growth advice. Always be specific, encouraging, and strategic. Return structured JSON only.";
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") {

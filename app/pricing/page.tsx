@@ -1,5 +1,6 @@
-import { Check, CreditCard, Smartphone } from "lucide-react";
+import { Check } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { PricingCheckout } from "@/components/PricingCheckout";
 import { ButtonLink, Panel } from "@/components/ui";
 
 export default function PricingPage() {
@@ -28,14 +29,7 @@ export default function PricingPage() {
                 <p key={item} className="flex items-center gap-2"><Check size={16} className="text-mint" /> {item}</p>
               ))}
             </div>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <ButtonLink href="/api/payments/mpesa?plan=pro" className="bg-mint text-ink hover:bg-white">
-                <Smartphone size={16} /> M-Pesa
-              </ButtonLink>
-              <ButtonLink href="/api/payments/stripe?plan=pro" variant="secondary">
-                <CreditCard size={16} /> Stripe
-              </ButtonLink>
-            </div>
+            <PricingCheckout />
           </Panel>
         </div>
       </div>

@@ -1,8 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { creatorProfile, growthReport, topPosts } from "@/lib/mock-data";
-import { TOKBOOST_SYSTEM_PROMPT } from "@/lib/ai";
-
 type ChatMessage = {
   role: "user" | "assistant";
   content: string;
@@ -10,6 +8,7 @@ type ChatMessage = {
 
 export async function POST(request: Request) {
   const { messages = [] } = (await request.json()) as { messages?: ChatMessage[] };
+  const userMessages = messages.filter((message) => message.role === "user" && message.content.trim());
 
   if (!process.env.ANTHROPIC_API_KEY) {
     return NextResponse.json({
@@ -18,20 +17,35 @@ export async function POST(request: Request) {
     });
   }
 
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  const context = `Creator context: ${JSON.stringify({ creatorProfile, growthReport, topPosts })}`;
+  if (userMessages.length === 0) {
+    return NextResponse.json({ reply: "Ask me a TikTok growth question and I will use your latest scan to answer." });
+  }
 
-  const response = await anthropic.messages.create({
-    model: "claude-sonnet-4-20250514",
-    max_tokens: 800,
-    temperature: 0.5,
-    system: `${TOKBOOST_SYSTEM_PROMPT} You are chatting with the creator. Be concise and practical. ${context}`,
-    messages: messages.map((message) => ({
-      role: message.role,
-      content: message.content
-    }))
-  });
+  try {
+    const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    const context = `Creator context: ${JSON.stringify({ creatorProfile, growthReport, topPosts })}`;
+    const response = await anthropic.messages.create({
+      model: "claude-sonnet-4-20250514",
+      max_tokens: 800,
+      temperature: 0.5,
+      system: `You are Tokpulse AI, a practical TikTok growth advisor. Be concise, specific, encouraging, and strategic. Use this creator context when relevant: ${context}`,
+      messages: [
+        {
+          role: "user",
+          content: userMessages
+            .slice(-8)
+            .map((message) => message.content)
+            .join("\n\n")
+        }
+      ]
+    });
 
-  const reply = response.content.map((block) => (block.type === "text" ? block.text : "")).join("");
-  return NextResponse.json({ reply });
+    const reply = response.content.map((block) => (block.type === "text" ? block.text : "")).join("");
+    return NextResponse.json({ reply });
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Claude advisor failed" },
+      { status: 500 }
+    );
+  }
 }
