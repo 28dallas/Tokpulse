@@ -1,0 +1,14 @@
+
+> tokpulse@0.1.0 dev
+> next dev -H 0.0.0.0
+
+  ▲ Next.js 14.2.23
+  - Local:        http://localhost:3000
+  - Network:      http://0.0.0.0:3000
+
+ ✓ Starting...
+ ✓ Ready in 1971ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.6s (509 modules)
+ GET / 200 in 2756ms
+ GET / 200 in 52ms

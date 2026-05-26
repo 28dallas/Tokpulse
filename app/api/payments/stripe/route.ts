@@ -1,0 +1,32 @@
+import Stripe from "stripe";
+import { NextResponse } from "next/server";
+
+export async function GET() {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    return NextResponse.json({
+      provider: "stripe",
+      status: "mock",
+      checkout_url: "/pricing?stripe=mock"
+    });
+  }
+
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const session = await stripe.checkout.sessions.create({
+    mode: "subscription",
+    line_items: [
+      {
+        price_data: {
+          currency: "usd",
+          unit_amount: 900,
+          recurring: { interval: "month" },
+          product_data: { name: "Tokpulse Pro" }
+        },
+        quantity: 1
+      }
+    ],
+    success_url: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/dashboard?upgraded=true`,
+    cancel_url: `${process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"}/pricing?canceled=true`
+  });
+
+  return NextResponse.redirect(session.url ?? "/pricing");
+}
