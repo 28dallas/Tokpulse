@@ -28,3 +28,19 @@
  GET / 200 in 150ms
  GET / 200 in 63ms
  GET / 200 in 34ms
+ GET / 200 in 41ms
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 11.8s (1614 modules)
+ GET / 200 in 7499ms
+ ✓ Compiled in 682ms (798 modules)
+ ✓ Compiled in 496ms (798 modules)
+ ✓ Compiled in 466ms (798 modules)
+ ✓ Compiled in 1821ms (1625 modules)
+ ✓ Compiled in 1379ms (1625 modules)
+ ✓ Compiled in 1325ms (1628 modules)
+ ✓ Compiled in 1000ms (1627 modules)
+ ✓ Compiled in 600ms (1627 modules)
+ ✓ Compiled in 726ms (803 modules)
+ ✓ Compiled in 1336ms (1627 modules)
+ ✓ Compiled in 1096ms (1627 modules)
+ ✓ Compiled in 1151ms (1627 modules)

@@ -72,10 +72,29 @@ export default function OnboardingPage() {
           </>
         ) : (
           <div className="py-16 text-center">
-            <Loader2 className="mx-auto animate-spin text-mint" size={36} />
-            <h1 className="mt-6 font-display text-4xl font-black">Analyzing your 48 videos...</h1>
+            <div className="mx-auto mb-6 h-16 w-16 rounded-full bg-gradient-to-br from-mint via-violet to-pink p-1">
+              <div className="h-full w-full rounded-full bg-surface flex items-center justify-center">
+                <Loader2 className="animate-spin text-mint" size={32} />
+              </div>
+            </div>
+            <h1 className="mt-6 font-display text-4xl font-black">Analyzing your account...</h1>
+            <p className="mt-3 text-sm text-muted">This usually takes 30-60 seconds. Your Claude AI is running a deep scan of your profile, niche, and trending opportunities.</p>
             <div className="relative mx-auto mt-8 h-3 max-w-md overflow-hidden rounded-full bg-white/10">
               <div className="absolute inset-y-0 w-1/2 animate-scan rounded-full bg-gradient-to-r from-mint via-violet to-pink" />
+            </div>
+            <div className="mt-8 grid grid-cols-3 gap-4 text-xs">
+              <div className="rounded-md bg-white/5 p-3">
+                <p className="font-bold text-mint">Profile scan</p>
+                <p className="mt-1 text-muted">✓ Complete</p>
+              </div>
+              <div className="rounded-md bg-white/5 p-3">
+                <p className="font-bold text-violet">Niche analysis</p>
+                <p className="mt-1 text-muted">In progress...</p>
+              </div>
+              <div className="rounded-md bg-white/5 p-3">
+                <p className="font-bold text-pink">Growth report</p>
+                <p className="mt-1 text-muted">Pending...</p>
+              </div>
             </div>
           </div>
         )}

@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { GrowthReport } from "@/lib/types";
 
 export const TOKBOOST_SYSTEM_PROMPT =
-  "You are Tokpulse AI, an expert TikTok growth analyst. You analyze creator profiles and provide actionable, data-driven growth advice. Always be specific, encouraging, and strategic. Return structured JSON only.";
+  "You are Tokpulse AI, an expert TikTok growth analyst. You analyze creator profiles and provide actionable, data-driven growth advice. Always be specific, encouraging, and strategic. Return structured JSON only."
 
 export type CreatorScanInput = {
   handle: string;
