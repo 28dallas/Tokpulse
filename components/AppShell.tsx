@@ -8,6 +8,7 @@ const nav = [
   { href: "/content-planner", label: "Planner", icon: CalendarDays },
   { href: "/boost", label: "Boost", icon: Rocket },
   { href: "/boost/smm", label: "SMM", icon: Megaphone },
+  { href: "/smm/orders", label: "Orders", icon: BarChart3 },
   { href: "/pricing", label: "Pricing", icon: CreditCard }
 ];
 

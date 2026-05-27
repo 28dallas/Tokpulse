@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/AppShell";
 import { AdsBoostPanel } from "@/components/AdsBoostPanel";
+import { SmmCalculator } from "@/components/SmmCalculator";
 import { Panel } from "@/components/ui";
 import { growthReport, topPosts } from "@/lib/mock-data";
 
@@ -23,6 +24,9 @@ export default function BoostPage() {
           </div>
         </Panel>
         <AdsBoostPanel recommendation={growthReport.ads_recommendation} />
+        <div className="lg:col-span-2">
+          <SmmCalculator />
+        </div>
       </div>
     </AppShell>
   );

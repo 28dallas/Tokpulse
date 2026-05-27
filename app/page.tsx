@@ -1,5 +1,6 @@
-import { ArrowRight, Brain, LineChart, Megaphone, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Brain, LineChart, Megaphone, Sparkles, Zap, Play } from "lucide-react";
 import { ButtonLink, Panel } from "@/components/ui";
+import { creatorProfile, growthReport } from "@/lib/mock-data";
 
 const features = [
   { icon: Brain, title: "Claude growth scan", text: "Personalized strengths, weak spots, score breakdowns, and next actions." },
@@ -60,18 +61,50 @@ export default function LandingPage() {
           </div>
           <div className="glass animate-fade-up rounded-lg p-5 shadow-glow [animation-delay:120ms]">
             <div className="rounded-lg border border-line bg-surface2 p-5">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-bold text-muted">@yourhandle scan</p>
-                <span className="rounded-md bg-mint/10 px-2 py-1 text-sm font-bold text-mint">86 A</span>
-              </div>
-              <div className="mt-8 h-44 rounded-lg bg-[linear-gradient(135deg,rgba(108,99,255,.6),rgba(255,61,107,.45)),url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80')] bg-cover bg-center" />
-              <div className="mt-5 space-y-3">
-                {["Open with final look", "Test local product dupe", "Boost primer comparison"].map((item) => (
-                  <div key={item} className="flex items-center gap-3 rounded-md bg-white/5 p-3">
-                    <Zap className="text-mint" size={16} />
-                    <span className="text-sm font-bold">{item}</span>
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="h-12 w-12 overflow-hidden rounded-full">
+                    <img src={creatorProfile.avatar} alt={creatorProfile.name} className="h-full w-full object-cover" />
                   </div>
-                ))}
+                  <div>
+                    <p className="text-sm font-bold">{creatorProfile.handle}</p>
+                    <p className="text-xs text-muted">{creatorProfile.niche} · {creatorProfile.region}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="rounded-md bg-white/5 px-3 py-1 text-sm font-bold text-mint">{growthReport.overall_score} {" "}<span className="text-xs text-muted">{growthReport.grade}</span></div>
+                </div>
+              </div>
+
+              <div className="relative mt-4 h-44 rounded-lg overflow-hidden">
+                <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(108,99,255,.6),rgba(255,61,107,.45))]" />
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80" alt="preview" className="absolute inset-0 h-full w-full object-cover opacity-90" />
+                <a href={`https://www.tiktok.com/${creatorProfile.handle.replace(/^@/, "@")} `} target="_blank" rel="noreferrer" className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-md bg-black/50 px-3 py-1 text-xs text-white">
+                  <svg width="14" height="14" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                    <path d="M34 12c0 2-1 4-3 5v10a9 9 0 1 1-9-9v3a6 6 0 1 0 6 6V14c2 0 4-1 6-2v0z" fill="#25F4EE"/>
+                    <path d="M34 12c0 2-1 4-3 5v10a9 9 0 1 1-9-9v3a6 6 0 1 0 6 6V14c2 0 4-1 6-2v0z" fill="#FE2C55" opacity="0.6" transform="translate(-2,-2)"/>
+                  </svg>
+                  TikTok
+                </a>
+                <button className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 p-3 shadow hover:scale-105 transition">
+                  <Play size={20} className="text-white" />
+                </button>
+              </div>
+
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-1 flex-col gap-2">
+                  { ["Open with final look", "Test local product dupe", "Boost primer comparison"].map((item) => (
+                    <div key={item} className="flex items-center gap-3 rounded-md bg-white/5 p-3 hover:translate-y-[-2px] transition-transform">
+                      <Zap className="text-mint" size={16} />
+                      <span className="text-sm font-bold">{item}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 flex gap-2 sm:mt-0">
+                  <a href={`https://www.tiktok.com/${creatorProfile.handle.replace(/^@/, "@")}`} target="_blank" rel="noreferrer" className="rounded-md border border-line bg-ink px-4 py-2 text-sm font-bold hover:bg-white/5">Follow</a>
+                  <ButtonLink href="/dashboard" className="rounded-md bg-mint px-4 py-2 text-sm font-bold">View profile</ButtonLink>
+                  <ButtonLink href="/onboarding" variant="secondary" className="rounded-md px-4 py-2 text-sm">Analyze</ButtonLink>
+                </div>
               </div>
             </div>
           </div>

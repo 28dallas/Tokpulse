@@ -44,3 +44,4 @@
  ✓ Compiled in 1336ms (1627 modules)
  ✓ Compiled in 1096ms (1627 modules)
  ✓ Compiled in 1151ms (1627 modules)
+   Reload env: .env.local
