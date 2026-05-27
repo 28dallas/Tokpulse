@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 type Body = {
   category: string;
@@ -39,13 +40,25 @@ export async function POST(request: Request) {
   // Ensure a KES 200 profit margin per order
   const amountCharged = exoTotal + 200;
 
-  const supabase = createSupabaseAdminClient();
-  if (!supabase) {
+  const supabaseAdmin = createSupabaseAdminClient();
+  if (!supabaseAdmin) {
     return NextResponse.json({ error: "Supabase not configured" }, { status: 500 });
   }
 
+  // Try to resolve the current user from cookies/session
+  let userId: string | null = null;
+  try {
+    const serverSupabase = createSupabaseServerClient();
+    if (serverSupabase) {
+      const userRes = await serverSupabase.auth.getUser();
+      if (userRes?.data?.user?.id) userId = userRes.data.user.id;
+    }
+  } catch (err) {
+    // ignore — we'll allow anonymous ordering if not authenticated
+  }
+
   const insertBody: any = {
-    user_id: null,
+    user_id: userId,
     exo_service_id: body.service,
     target_link: body.link,
     category: body.category,
@@ -55,9 +68,28 @@ export async function POST(request: Request) {
     status: "pending"
   };
 
-  const { data, error } = await supabase.from("smm_orders").insert(insertBody).select().limit(1).single();
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  const { data, error } = await supabaseAdmin.from("smm_orders").insert(insertBody).select().limit(1).single();
+  if (error || !data) {
+    return NextResponse.json({ error: error?.message || "Insert failed" }, { status: 500 });
+  }
+
+  // If Exo credentials are present, attempt to create a downstream order immediately
+  if (process.env.EXO_API_URL && process.env.EXO_API_KEY) {
+    try {
+      const exoResp = await fetch(`${process.env.EXO_API_URL}/orders`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.EXO_API_KEY}` },
+        body: JSON.stringify({ service_id: body.service, quantity, target: body.link })
+      });
+      const exoJson = await exoResp.json();
+      if (exoResp.ok && exoJson?.order_id) {
+        await supabaseAdmin.from("smm_orders").update({ exo_order_id: exoJson.order_id, status: exoJson.status ?? "in_progress" }).eq("id", data.id);
+        data.exo_order_id = exoJson.order_id;
+        data.status = exoJson.status ?? "in_progress";
+      }
+    } catch (err) {
+      // log and continue — order remains pending
+    }
   }
 
   return NextResponse.json({ order: data, amount_charged: amountCharged });
