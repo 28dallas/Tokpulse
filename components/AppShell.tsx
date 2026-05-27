@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BarChart3, CalendarDays, CreditCard, GitCompare, Home, MessageSquare, Rocket } from "lucide-react";
+import { BarChart3, CalendarDays, CreditCard, GitCompare, Home, MessageSquare, Rocket, Megaphone } from "lucide-react";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
@@ -7,6 +7,7 @@ const nav = [
   { href: "/competitor-intel", label: "Intel", icon: GitCompare },
   { href: "/content-planner", label: "Planner", icon: CalendarDays },
   { href: "/boost", label: "Boost", icon: Rocket },
+  { href: "/boost/smm", label: "SMM", icon: Megaphone },
   { href: "/pricing", label: "Pricing", icon: CreditCard }
 ];
 

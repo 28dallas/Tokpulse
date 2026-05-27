@@ -130,3 +130,25 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
+
+-- Table to store SMM orders placed by creators before forwarding to Exo Booster
+create table if not exists public.smm_orders (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references public.users(id) on delete set null,
+  exo_service_id text,
+  target_link text not null,
+  category text not null,
+  quantity integer not null default 1,
+  exo_total_amount integer,
+  amount_charged integer,
+  exo_order_id text,
+  status text not null default 'pending', -- pending, in_progress, completed, cancelled
+  created_at timestamptz not null default now()
+);
+
+alter table public.smm_orders enable row level security;
+
+create policy "Users can insert own smm orders" on public.smm_orders
+  for insert with check (auth.uid() = user_id or user_id is null);
+create policy "Users can read own smm orders" on public.smm_orders
+  for select using (auth.uid() = user_id);
